@@ -1,0 +1,9 @@
+=== Random Forest, class_weight='balanced' ===
+              precision    recall  f1-score   support
+
+ No Diabetes       0.93      0.77      0.84     38876
+    Diabetes       0.35      0.69      0.46      7019
+
+    accuracy                           0.75     45895
+   macro avg       0.64      0.73      0.65     45895
+weighted avg       0.84      0.75      0.78     45895

@@ -1,0 +1,5 @@
+Rows: 253680, Columns: 22
+Missing values total: 0
+Duplicate rows: 24206 (9.54%)
+Class balance: {0.0: np.int64(218334), 1.0: np.int64(35346)}
+Imbalance ratio: 6.18:1

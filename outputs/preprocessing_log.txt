@@ -1,0 +1,34 @@
+Initial shape: (253680, 22)
+
+[1] Duplicate removal
+    Removed 24,206 exact duplicate rows (9.54%)
+    Shape: 253,680 -> 229,474
+    Class balance after dedup: {0.0: np.int64(194377), 1.0: np.int64(35097)} | ratio = 5.54:1
+
+[2] Hidden sentinel-code missingness check
+    GenHlth (valid 1-5)           : 0 out-of-range rows
+    Age (valid 1-13)              : 0 out-of-range rows
+    Education (valid 1-6)         : 0 out-of-range rows
+    Income (valid 1-8)            : 0 out-of-range rows
+    MentHlth (valid 0-30)         : 0 out-of-range rows
+    PhysHlth (valid 0-30)         : 0 out-of-range rows
+    -> No hidden sentinel codes found; all ordinal fields within valid BRFSS range.
+
+[3] BMI outlier handling
+    1st/99th percentile BMI: 18.0 / 50.0
+    Rows below 1st pct: 1309 | above 99th pct: 2175
+    Created 'BMI_capped' column (winsorized at 1st/99th percentile).
+    Original 'BMI' column retained for reference/comparison.
+
+[4] Type casting
+    Cast 15 binary columns to int
+    Cast 4 ordinal columns to int
+    Cast 2 count columns to int
+    BMI / BMI_capped left as float (genuinely continuous)
+
+[5] Final integrity check
+    Final shape: (229474, 23)
+    Any NaN remaining: 0
+    Any duplicate rows remaining: 0
+
+Clean dataset saved to: /home/claude/diabetes_project_v2/data/diabetes_clean.csv

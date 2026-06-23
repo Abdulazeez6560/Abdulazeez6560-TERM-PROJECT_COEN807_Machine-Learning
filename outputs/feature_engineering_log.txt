@@ -1,0 +1,35 @@
+Input shape: (229474, 23)
+
+[1] Age binning
+    Created 'AgeGroup' (5 bins: 18-39, 40-49, 50-59, 60-69, 70+)
+    One-hot encoded into 4 dummy columns (drop_first=True)
+    Distribution:
+AgeGroup
+18-39    34827
+40-49    31320
+50-59    50393
+60-69    58771
+70+      54163
+Name: count, dtype: int64
+
+[2] BMI x HighBP interaction
+    Created 'BMI_HighBP_interaction' = BMI_capped * HighBP
+    Rationale: captures compounding metabolic-syndrome risk of
+    co-occurring obesity and hypertension, not additive alone.
+
+[3] GenHlth x PhysHlth interaction
+    Created 'GenHlth_PhysHlth_interaction' = GenHlth * PhysHlth
+    Rationale: compounding health-burden signal distinct from either
+    self-reported health or unhealthy-days count alone.
+
+[4] PhysActivity x BMI interaction
+    Created 'Inactive_BMI_interaction' = (1 - PhysActivity) * BMI_capped
+    Rationale: isolates the 'sedentary obesity' risk profile -
+    physically inactive AND high BMI - rather than treating
+    inactivity and BMI as independent additive effects.
+
+[5] Final feature set
+    Final shape: (229474, 32)
+    New engineered columns: ['AgeGroup', 'AgeGroup_40-49', 'AgeGroup_50-59', 'AgeGroup_60-69', 'AgeGroup_70+', 'BMI_HighBP_interaction', 'GenHlth_PhysHlth_interaction', 'Inactive_BMI_interaction']
+
+Feature-engineered dataset saved to: /home/claude/diabetes_project_v2/data/diabetes_features.csv
